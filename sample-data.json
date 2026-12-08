@@ -1,0 +1,62 @@
+{
+  "app": "Campus Ledger",
+  "version": 1,
+  "currency": "TWD",
+  "description": "可匯入 Campus Ledger 網站的範例資料；可先清空 records 陣列再開始正式記帳。",
+  "budgets": [
+    {
+      "category": "餐飲",
+      "amount": 7500
+    },
+    {
+      "category": "交通",
+      "amount": 800
+    },
+    {
+      "category": "生活用品",
+      "amount": 1000
+    },
+    {
+      "category": "學習",
+      "amount": 1000
+    }
+  ],
+  "records": [
+    {
+      "id": "demo-001",
+      "type": "income",
+      "amount": 6000,
+      "category": "兼職薪資",
+      "date": "2026-12-01",
+      "title": "兼職薪資",
+      "note": "範例資料，可刪除或修改"
+    },
+    {
+      "id": "demo-002",
+      "type": "expense",
+      "amount": 110,
+      "category": "餐飲",
+      "date": "2026-12-02",
+      "title": "午餐",
+      "note": "範例資料，可刪除或修改"
+    },
+    {
+      "id": "demo-003",
+      "type": "expense",
+      "amount": 30,
+      "category": "交通",
+      "date": "2026-12-03",
+      "title": "公車",
+      "note": "範例資料，可刪除或修改"
+    },
+    {
+      "id": "demo-004",
+      "type": "expense",
+      "amount": 250,
+      "category": "學習",
+      "date": "2026-12-04",
+      "title": "課程教材",
+      "note": "範例資料，可刪除或修改"
+    }
+  ]
+}

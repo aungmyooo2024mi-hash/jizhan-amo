@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Ledger｜大學生記帳系統</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#718096;--line:#e7edf5;--blue:#3767e8;--blue2:#edf2ff;--green:#15966a;--red:#df5b63;--shadow:0 12px 32px rgba(30,55,90,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:#111c35;color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:30px}.brand{font-size:20px;font-weight:800;letter-spacing:.2px;padding:0 10px}.brand span{color:#83a2ff}.side-label{font-size:11px;color:#91a0bd;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:6px}.nav button{color:#c4cce0;background:transparent;text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#253453;color:#fff}.side-note{margin-top:auto;color:#93a1bb;font-size:12px;line-height:1.7;padding:12px}
+main{padding:30px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:5px}.topbar h1{font-size:27px;margin:0}.top-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{padding:10px 15px;border-radius:10px;font-weight:650}.primary{background:var(--blue);color:#fff}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:19px}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--blue2);color:var(--blue)}.stat-value{font-size:25px;font-weight:800;margin:15px 0 4px;letter-spacing:-.5px}.stat-foot{font-size:12px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:18px}.panel{padding:21px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.panel h2{font-size:16px;margin:0}.panel-sub{font-size:12px;color:var(--muted)}.month-select{border:1px solid var(--line);padding:8px 10px;border-radius:9px;background:white;color:var(--ink)}
+.chart{height:190px;display:flex;align-items:end;gap:12px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.bar-group{height:100%;flex:1;display:flex;align-items:end;justify-content:center;gap:4px;position:relative}.bar{width:min(24px,38%);border-radius:6px 6px 2px 2px;min-height:3px}.bar.income{background:#64c9a3}.bar.expense{background:#7895f4}.bar-label{position:absolute;bottom:-23px;font-size:11px;color:var(--muted)}.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:28px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.transactions{width:100%;border-collapse:collapse}.transactions th{text-align:left;color:var(--muted);font-size:11px;font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line)}.transactions td{padding:13px 8px;border-bottom:1px solid #f0f3f8;font-size:13px}.transactions tr:last-child td{border:0}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#f1f4fa;color:#59667d;font-size:11px}.amount{font-weight:750;text-align:right;white-space:nowrap}.income-text{color:var(--green)}.expense-text{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:28px}
+.budget-item{margin:17px 0}.budget-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}.track{height:8px;border-radius:20px;background:#eef1f6;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--blue)}.fill.over{background:var(--red)}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick-actions button{padding:14px;border-radius:12px;background:#f5f7fc;text-align:left;color:var(--ink)}.quick-actions b{display:block;margin-bottom:4px}.quick-actions small{color:var(--muted)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(14,24,45,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:white;width:min(480px,100%);border-radius:18px;padding:24px;box-shadow:0 24px 70px #0b173044}.modal h2{margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;padding:11px;background:white;min-width:0}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:10px}.toast{position:fixed;bottom:22px;right:22px;background:#172033;color:white;padding:12px 17px;border-radius:10px;display:none;z-index:9}.toast.show{display:block}
+.view{display:none}.view.active{display:block}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filter-row input,.filter-row select{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}@media(max-width:650px){.app{grid-template-columns:1fr}.sidebar{padding:13px 14px;gap:12px}.brand{padding:4px}.side-label,.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:23px}.cards{gap:9px}.stat{padding:14px}.stat-value{font-size:20px}.panel{padding:15px}.transactions th:nth-child(3),.transactions td:nth-child(3){display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Campus <span>Ledger</span></div>
+  <div><div class="side-label">工作空間</div><nav class="nav">
+    <button class="active" data-view="dashboard">▦　總覽儀表板</button>
+    <button data-view="records">☷　收支明細</button>
+    <button data-view="budgets">◷　預算管理</button>
+  </nav></div>
+  <div class="side-note">為大學生打造的簡單記帳工具。<br>資料預設儲存在目前瀏覽器。</div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow">PERSONAL FINANCE / STUDENT EDITION</div><h1 id="pageTitle">財務總覽</h1></div>
+    <div class="top-actions"><button class="btn secondary" id="exportBtn">匯出 JSON</button><button class="btn primary" id="addBtn">＋ 新增紀錄</button></div>
+  </header>
+
+  <section class="view active" id="dashboard">
+    <div class="cards">
+      <div class="card stat"><div class="stat-head">本月收入 <span class="stat-icon">↗</span></div><div class="stat-value positive" id="incomeTotal">$0</div><div class="stat-foot">獎學金、薪資與其他收入</div></div>
+      <div class="card stat"><div class="stat-head">本月支出 <span class="stat-icon">↘</span></div><div class="stat-value" id="expenseTotal">$0</div><div class="stat-foot">生活、交通與學習開銷</div></div>
+      <div class="card stat"><div class="stat-head">本月結餘 <span class="stat-icon">＝</span></div><div class="stat-value" id="balanceTotal">$0</div><div class="stat-foot">收入減去支出</div></div>
+      <div class="card stat"><div class="stat-head">記帳筆數 <span class="stat-icon">▤</span></div><div class="stat-value" id="recordCount">0</div><div class="stat-foot">本月收支紀錄</div></div>
+    </div>
+    <div class="grid-main">
+      <div>
+        <section class="panel"><div class="panel-head"><div><h2>收支趨勢</h2><div class="panel-sub">最近六個月的收入與支出</div></div></div><div class="chart" id="chart"></div><div class="legend"><span><i class="dot" style="background:#64c9a3"></i>收入</span><span><i class="dot" style="background:#7895f4"></i>支出</span></div></section>
+        <section class="panel"><div class="panel-head"><h2>最近交易</h2><button class="btn secondary" id="allRecordsBtn">查看全部</button></div><div id="recentTable"></div></section>
+      </div>
+      <div>
+        <section class="panel"><div class="panel-head"><h2>本月預算使用</h2><span class="panel-sub" id="budgetCaption">—</span></div><div id="budgetProgress"></div></section>
+        <section class="panel"><div class="panel-head"><h2>快速操作</h2></div><div class="quick-actions"><button id="quickExpense"><b>－ 記一筆支出</b><small>餐飲、交通、購物</small></button><button id="quickIncome"><b>＋ 記一筆收入</b><small>薪資、獎學金</small></button></div></section>
+        <section class="panel"><h2 style="margin-bottom:10px">資料備份</h2><div class="panel-sub" style="line-height:1.8">資料保存在此瀏覽器的 localStorage。建議定期匯出 JSON 備份，換裝置時可再匯入。</div><button class="btn secondary" id="importBtn" style="margin-top:14px;width:100%">匯入 JSON 備份</button><input type="file" id="importFile" accept=".json,application/json" hidden></section>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="records">
+    <section class="panel"><div class="panel-head"><div><h2>所有收支紀錄</h2><div class="panel-sub">搜尋、篩選並管理你的每一筆收支</div></div></div>
+      <div class="filter-row"><input id="searchInput" placeholder="搜尋項目或備註…"><select id="typeFilter"><option value="all">全部類型</option><option value="expense">支出</option><option value="income">收入</option></select><select id="monthFilter"><option value="all">所有月份</option></select></div>
+      <div id="allTable"></div>
+    </section>
+  </section>
+
+  <section class="view" id="budgets">
+    <section class="panel"><div class="panel-head"><div><h2>每月預算設定</h2><div class="panel-sub">設定各類支出上限，掌握生活費使用狀況</div></div><button class="btn primary" id="budgetAddBtn">＋ 新增預算</button></div><div id="budgetList"></div></section>
+  </section>
+</main>
+</div>
+
+<div class="modal-backdrop" id="recordModal"><div class="modal"><h2 id="modalTitle">新增紀錄</h2>
+<form id="recordForm"><input type="hidden" id="recordId"><div class="form-grid">
+<div class="field"><label>類型</label><select id="recordType"><option value="expense">支出</option><option value="income">收入</option></select></div>
+<div class="field"><label>金額（NT$）</label><input id="recordAmount" type="number" min="1" step="1" required placeholder="例如 120"></div>
+<div class="field"><label>分類</label><select id="recordCategory"></select></div>
+<div class="field"><label>日期</label><input id="recordDate" type="date" required></div>
+<div class="field full"><label>項目名稱</label><input id="recordTitle" maxlength="60" required placeholder="例如：午餐、兼職薪水"></div>
+<div class="field full"><label>備註（選填）</label><textarea id="recordNote" rows="2" maxlength="200" placeholder="補充說明…"></textarea></div>
+</div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelBtn">取消</button><button class="btn primary" type="submit">儲存紀錄</button></div></form>
+</div></div>
+
+<div class="modal-backdrop" id="budgetModal"><div class="modal"><h2>設定每月預算</h2><form id="budgetForm"><div class="field"><label>支出分類</label><select id="budgetCategory"></select></div><div class="field"><label>每月上限（NT$）</label><input id="budgetAmount" type="number" min="1" required></div><div class="modal-actions"><button type="button" class="btn secondary" id="budgetCancel">取消</button><button class="btn primary">儲存預算</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='campusLedgerDataV1';
+const expenseCats=['餐飲','交通','住宿','學習','生活用品','娛樂','通訊','醫療','其他'];
+const incomeCats=['兼職薪資','獎學金','家庭支援','退款','其他收入'];
+const today=()=>new Date().toISOString().slice(0,10);
+const monthOf=d=>d.slice(0,7);
+const money=n=>'NT$ '+Number(n||0).toLocaleString('zh-TW');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data=loadData();
+function loadData(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.records)&&Array.isArray(v.budgets))return v}catch(e){}return {records:[],budgets:[{category:'餐飲',amount:7500},{category:'交通',amount:800},{category:'生活用品',amount:1000},{category:'學習',amount:1000}]};}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function showView(name){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===name));document.getElementById('pageTitle').textContent={dashboard:'財務總覽',records:'收支明細',budgets:'預算管理'}[name];}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function monthRecords(m){return data.records.filter(r=>monthOf(r.date)===m)}
+function sum(rows,type){return rows.filter(r=>r.type===type).reduce((a,r)=>a+Number(r.amount),0)}
+function table(rows){if(!rows.length)return '<div class="empty">目前沒有符合條件的紀錄</div>';return `<table class="transactions"><thead><tr><th>項目</th><th>分類</th><th>日期</th><th style="text-align:right">金額</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.title)}</b>${r.note?`<div class="panel-sub">${esc(r.note)}</div>`:''}</td><td><span class="tag">${esc(r.category)}</span></td><td>${esc(r.date)}</td><td class="amount ${r.type==='income'?'income-text':'expense-text'}">${r.type==='income'?'+':'−'}${money(r.amount)}</td><td><button class="secondary" style="padding:6px 8px;border-radius:7px" onclick="editRecord('${r.id}')">編輯</button> <button class="secondary" style="padding:6px 8px;border-radius:7px" onclick="deleteRecord('${r.id}')">刪除</button></td></tr>`).join('')}</tbody></table>`}
+function render(){
+ const m=monthOf(today()),rows=monthRecords(m),inc=sum(rows,'income'),exp=sum(rows,'expense');
+ document.getElementById('incomeTotal').textContent=money(inc);document.getElementById('expenseTotal').textContent=money(exp);document.getElementById('balanceTotal').textContent=money(inc-exp);document.getElementById('balanceTotal').className='stat-value '+(inc-exp>=0?'positive':'negative');document.getElementById('recordCount').textContent=rows.length;
+ document.getElementById('recentTable').innerHTML=table([...data.records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5));
+ document.getElementById('allTable').innerHTML=table(filteredRecords());
+ renderChart();renderBudgetProgress();renderBudgetList();populateMonthFilter();
+}
+function renderChart(){const el=document.getElementById('chart');const now=new Date();let months=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.toISOString().slice(0,7));}let vals=months.map(m=>{let r=monthRecords(m);return {m,inc:sum(r,'income'),exp:sum(r,'expense')}});let max=Math.max(1,...vals.flatMap(x=>[x.inc,x.exp]));el.innerHTML=vals.map(v=>`<div class="bar-group"><div class="bar income" style="height:${Math.max(2,v.inc/max*90)}%"></div><div class="bar expense" style="height:${Math.max(2,v.exp/max*90)}%"></div><span class="bar-label">${v.m.slice(5)}月</span></div>`).join('');}
+function renderBudgetProgress(){const m=monthOf(today()),r=monthRecords(m),el=document.getElementById('budgetProgress');let total=data.budgets.reduce((a,b)=>a+Number(b.amount),0);document.getElementById('budgetCaption').textContent=`總額 ${money(total)}`;if(!data.budgets.length){el.innerHTML='<div class="empty">尚未設定預算</div>';return;}el.innerHTML=data.budgets.map(b=>{let used=r.filter(x=>x.type==='expense'&&x.category===b.category).reduce((a,x)=>a+Number(x.amount),0),p=used/Number(b.amount)*100;return `<div class="budget-item"><div class="budget-meta"><b>${esc(b.category)}</b><span>${money(used)} / ${money(b.amount)}</span></div><div class="track"><div class="fill ${p>100?'over':''}" style="width:${Math.min(100,p)}%"></div></div></div>`}).join('');}
+function renderBudgetList(){document.getElementById('budgetList').innerHTML=data.budgets.length?data.budgets.map((b,i)=>`<div class="budget-item"><div class="budget-meta"><b>${esc(b.category)}</b><span>${money(b.amount)} / 月　<button class="secondary" style="padding:5px 8px;border-radius:7px" onclick="removeBudget(${i})">移除</button></span></div></div>`).join(''):'<div class="empty">尚未設定預算</div>'}
+function populateMonthFilter(){let s=document.getElementById('monthFilter'),old=s.value,months=[...new Set(data.records.map(r=>monthOf(r.date)))].sort().reverse();s.innerHTML='<option value="all">所有月份</option>'+months.map(m=>`<option value="${m}">${m}</option>`).join('');s.value=months.includes(old)?old:'all'}
+function filteredRecords(){let q=document.getElementById('searchInput').value.toLowerCase(),t=document.getElementById('typeFilter').value,m=document.getElementById('monthFilter').value;return [...data.records].filter(r=>(t==='all'||r.type===t)&&(m==='all'||monthOf(r.date)===m)&&(`${r.title} ${r.note||''} ${r.category}`).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date))}
+['searchInput','typeFilter','monthFilter'].forEach(id=>document.getElementById(id).addEventListener(id==='searchInput'?'input':'change',()=>document.getElementById('allTable').innerHTML=table(filteredRecords())));
+function openRecord(type='expense',record=null){const form=document.getElementById('recordForm');form.reset();document.getElementById('recordId').value=record?.id||'';document.getElementById('recordType').value=record?.type||type;document.getElementById('recordDate').value=record?.date||today();document.getElementById('recordAmount').value=record?.amount||'';document.getElementById('recordTitle').value=record?.title||'';document.getElementById('recordNote').value=record?.note||'';document.getElementById('modalTitle').textContent=record?'編輯紀錄':'新增紀錄';updateCategories(record?.category);document.getElementById('recordModal').classList.add('show')}
+function updateCategories(selected){let type=document.getElementById('recordType').value,cats=type==='income'?incomeCats:expenseCats;document.getElementById('recordCategory').innerHTML=cats.map(c=>`<option>${c}</option>`).join('');if(selected&&cats.includes(selected))document.getElementById('recordCategory').value=selected}
+document.getElementById('recordType').onchange=()=>updateCategories();
+document.getElementById('addBtn').onclick=()=>openRecord();document.getElementById('quickExpense').onclick=()=>openRecord('expense');document.getElementById('quickIncome').onclick=()=>openRecord('income');document.getElementById('cancelBtn').onclick=()=>document.getElementById('recordModal').classList.remove('show');
+document.getElementById('recordForm').onsubmit=e=>{e.preventDefault();let id=document.getElementById('recordId').value;let r={id:id||crypto.randomUUID(),type:document.getElementById('recordType').value,amount:Number(document.getElementById('recordAmount').value),category:document.getElementById('recordCategory').value,date:document.getElementById('recordDate').value,title:document.getElementById('recordTitle').value.trim(),note:document.getElementById('recordNote').value.trim()};if(id)data.records=data.records.map(x=>x.id===id?r:x);else data.records.push(r);document.getElementById('recordModal').classList.remove('show');save();toast('紀錄已儲存')};
+window.editRecord=id=>{let r=data.records.find(x=>x.id===id);if(r)openRecord(r.type,r)};
+window.deleteRecord=id=>{if(confirm('確定刪除這筆紀錄？')){data.records=data.records.filter(x=>x.id!==id);save();toast('已刪除紀錄')}};
+document.getElementById('allRecordsBtn').onclick=()=>showView('records');
+document.getElementById('budgetAddBtn').onclick=()=>{let s=document.getElementById('budgetCategory');s.innerHTML=expenseCats.map(c=>`<option>${c}</option>`).join('');document.getElementById('budgetAmount').value='';document.getElementById('budgetModal').classList.add('show')};
+document.getElementById('budgetCancel').onclick=()=>document.getElementById('budgetModal').classList.remove('show');
+document.getElementById('budgetForm').onsubmit=e=>{e.preventDefault();let category=document.getElementById('budgetCategory').value,amount=Number(document.getElementById('budgetAmount').value),old=data.budgets.find(b=>b.category===category);if(old)old.amount=amount;else data.budgets.push({category,amount});document.getElementById('budgetModal').classList.remove('show');save();toast('預算已更新')};
+window.removeBudget=i=>{data.budgets.splice(i,1);save();toast('預算已移除')};
+function downloadJSON(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='campus-ledger-backup.json';a.click();URL.revokeObjectURL(url)}
+document.getElementById('exportBtn').onclick=downloadJSON;document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!Array.isArray(v.records)||!Array.isArray(v.budgets))throw Error();data=v;save();toast('備份匯入成功')}catch(err){alert('檔案格式不正確，請選擇 Campus Ledger 匯出的 JSON。')}e.target.value=''};
+render();
+</script>
+</body></html>
